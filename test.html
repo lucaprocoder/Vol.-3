@@ -1,0 +1,1798 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>M&A Tax Due Diligence — Henkel</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@400;600&display=swap');
+
+  :root {
+    --red: #E2001A;
+    --red-light: #fdf0f2;
+    --red-mid: #f5c6cc;
+    --dark: #1a1a1a;
+    --mid: #555;
+    --muted: #888;
+    --light: #f4f4f2;
+    --white: #ffffff;
+    --border: #e0e0dd;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: var(--light);
+    color: var(--dark);
+    min-height: 100vh;
+  }
+
+  /* ── TOP BAR ── */
+  .topbar {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .topbar-left { display: flex; align-items: center; gap: 20px; }
+  .henkel-badge {
+    display: flex; align-items: center; gap: 8px;
+  }
+  .henkel-oval {
+    width: 38px; height: 38px; border-radius: 50%;
+    border: 2px solid var(--red);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .henkel-oval span {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 10px; font-weight: 600; color: var(--red); letter-spacing: 0.04em;
+  }
+  .topbar-divider { width: 1px; height: 28px; background: var(--border); }
+  .topbar-title { font-size: 13px; font-weight: 500; color: var(--mid); letter-spacing: 0.04em; }
+  .topbar-sub { font-size: 11px; color: var(--muted); margin-top: 1px; }
+  .topbar-right { font-size: 11px; color: var(--muted); }
+  .topbar-right span { color: var(--red); font-weight: 500; }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 36px 40px 28px;
+  }
+  .hero-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px; font-weight: 600; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--red); margin-bottom: 6px;
+  }
+  .hero-title {
+    font-size: 30px; font-weight: 300; color: var(--dark);
+    letter-spacing: -0.01em; line-height: 1.15;
+  }
+  .hero-title strong { font-weight: 600; }
+  .hero-meta {
+    margin-top: 10px; font-size: 12px; color: var(--muted);
+    display: flex; gap: 20px; align-items: center;
+  }
+  .hero-meta-dot { width: 3px; height: 3px; border-radius: 50%; background: var(--border); }
+
+  /* ── PHASE RAIL ── */
+  .phase-rail {
+    display: flex;
+    padding: 24px 40px 0;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .phase-rail::-webkit-scrollbar { display: none; }
+
+  .phase-tab {
+    flex: 1;
+    min-width: 140px;
+    position: relative;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    border-right: none;
+    background: var(--white);
+    padding: 16px 18px 14px;
+    transition: background 0.15s, border-color 0.15s;
+    user-select: none;
+    display: flex; flex-direction: column; justify-content: space-between;
+    min-height: 90px;
+  }
+  .phase-tab:first-child { border-radius: 4px 0 0 0; }
+  .phase-tab:last-child { border-right: 1px solid var(--border); border-radius: 0 4px 0 0; }
+  .phase-tab:hover { background: var(--light); }
+  .phase-tab.active {
+    background: var(--red);
+    border-color: var(--red);
+    z-index: 1;
+  }
+  .phase-tab.active + .phase-tab { border-left-color: var(--red); }
+  .phase-tab.active .phase-num { color: rgba(255,255,255,0.6); }
+  .phase-tab.active .phase-name { color: #fff; }
+  .phase-tab.active .phase-count { color: rgba(255,255,255,0.5); }
+
+  .phase-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px; font-weight: 600; letter-spacing: 0.1em;
+    color: var(--muted); margin-bottom: 4px;
+    transition: color 0.15s; min-height: 15px;
+  }
+  .phase-name {
+    font-size: 12.5px; font-weight: 500; color: var(--dark);
+    line-height: 1.3; transition: color 0.15s; flex: 1;
+  }
+  .phase-count {
+    font-size: 10px; color: var(--muted);
+    transition: color 0.15s; padding-top: 8px;
+  }
+
+  /* ── MAIN CONTENT ── */
+  .main {
+    display: flex;
+    gap: 0;
+    padding: 0 40px 40px;
+    align-items: flex-start;
+  }
+
+  /* ── STEPS PANEL ── */
+  .steps-panel {
+    width: 260px;
+    flex-shrink: 0;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-top: none;
+    border-radius: 0 0 0 4px;
+  }
+
+  .steps-header {
+    padding: 14px 18px 12px;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .steps-header-bar { width: 3px; height: 14px; background: var(--red); border-radius: 2px; }
+  .steps-header-text { font-size: 11px; font-weight: 600; color: var(--mid); letter-spacing: 0.08em; text-transform: uppercase; }
+
+  .step-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 13px 18px;
+    cursor: pointer;
+    border-bottom: 1px solid var(--border);
+    transition: background 0.12s;
+    position: relative;
+  }
+  .step-item:last-child { border-bottom: none; }
+  .step-item:hover { background: var(--light); }
+  .step-item.active {
+    background: var(--red-light);
+    border-left: 3px solid var(--red);
+    padding-left: 15px;
+  }
+
+  .step-icon {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--light); flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px; font-weight: 600; color: var(--muted);
+    transition: background 0.12s, color 0.12s;
+    margin-top: 1px;
+  }
+  .step-item.active .step-icon { background: var(--red); color: #fff; }
+
+  .step-text {
+    font-size: 13px; color: var(--mid); line-height: 1.4;
+    transition: color 0.12s;
+  }
+  .step-item.active .step-text { color: var(--dark); font-weight: 500; }
+
+  .step-arrow {
+    margin-left: auto; color: var(--border); font-size: 14px;
+    transition: color 0.12s;
+  }
+  .step-item.active .step-arrow { color: var(--red); }
+  .step-item:hover .step-arrow { color: var(--muted); }
+
+  /* ── DETAIL PANEL ── */
+  .detail-panel {
+    flex: 1;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-top: none;
+    border-left: none;
+    border-radius: 0 0 4px 0;
+    min-height: 420px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .detail-empty {
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    height: 420px;
+    color: var(--muted); font-size: 13px; gap: 10px;
+  }
+  .detail-empty-icon {
+    width: 40px; height: 40px; border-radius: 50%;
+    border: 1.5px dashed var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; color: var(--border);
+  }
+
+  .detail-content { padding: 28px 32px; animation: fadeIn 0.2s ease; }
+  @keyframes fadeIn { from { opacity:0; transform: translateY(4px); } to { opacity:1; transform: translateY(0); } }
+
+  .detail-breadcrumb {
+    font-size: 11px; color: var(--muted); margin-bottom: 16px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .detail-breadcrumb .sep { color: var(--border); }
+  .detail-breadcrumb .phase-crumb { color: var(--red); font-weight: 500; }
+
+  .detail-title {
+    font-size: 20px; font-weight: 600; color: var(--dark);
+    margin-bottom: 10px; line-height: 1.25;
+  }
+
+  .detail-desc {
+    font-size: 13.5px; color: var(--mid); line-height: 1.7;
+    margin-bottom: 24px; max-width: 560px;
+  }
+
+  .detail-section-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--muted); margin-bottom: 12px;
+  }
+
+  .detail-cards {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 10px; max-width: 560px;
+  }
+
+  .detail-card {
+    background: var(--light);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 12px 14px;
+    transition: border-color 0.12s;
+  }
+  .detail-card:hover { border-color: var(--red-mid); }
+
+  .detail-card-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 10px; font-weight: 600; color: var(--red);
+    letter-spacing: 0.08em; margin-bottom: 3px;
+  }
+  .detail-card-text {
+    font-size: 13px; color: var(--dark); font-weight: 500;
+  }
+  .detail-card-sub {
+    font-size: 11.5px; color: var(--muted); margin-top: 2px; line-height: 1.4;
+  }
+
+  .detail-divider {
+    height: 1px; background: var(--border); margin: 24px 0;
+  }
+
+  .detail-flag {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 11px; color: var(--muted);
+    background: var(--light); border: 1px solid var(--border);
+    border-radius: 20px; padding: 5px 12px;
+    margin-right: 6px; margin-bottom: 6px;
+  }
+  .detail-flag-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--red); }
+
+  /* ── PROGRESS BAR ── */
+  .progress-bar {
+    height: 3px; background: var(--border); margin-bottom: 0;
+    position: relative; overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%; background: var(--red);
+    transition: width 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    padding: 16px 40px;
+    display: flex; align-items: center; justify-content: space-between;
+    border-top: 1px solid var(--border);
+    background: var(--white);
+  }
+  .footer-left { font-size: 11px; color: var(--muted); }
+  .footer-phases { display: flex; gap: 4px; }
+  .footer-dot {
+    width: 20px; height: 4px; border-radius: 2px;
+    background: var(--border); transition: background 0.2s;
+  }
+  .footer-dot.on { background: var(--red); }
+
+  /* ── CHECKLIST ── */
+  .step-check {
+    width: 16px; height: 16px; border-radius: 50%;
+    border: 1.5px solid var(--border); flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    margin-top: 3px; transition: all 0.15s; cursor: pointer;
+    background: var(--white);
+  }
+  .step-check.done { background: #22a86e; border-color: #22a86e; }
+  .step-check.done::after { content: '✓'; font-size: 9px; color: #fff; font-weight: 700; }
+  .step-item.done .step-text { color: var(--muted); text-decoration: line-through; }
+  .step-item.done .step-icon { background: #e8f7f1; color: #22a86e; }
+
+  /* ── OVERALL PROGRESS BANNER ── */
+  .overall-progress {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 40px;
+    display: flex; align-items: center; gap: 20px;
+  }
+  .overall-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--muted);
+    white-space: nowrap;
+  }
+  .overall-bar-wrap {
+    flex: 1; height: 6px; background: var(--border);
+    border-radius: 3px; overflow: hidden;
+  }
+  .overall-bar-fill {
+    height: 100%; background: #22a86e; border-radius: 3px;
+    transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .overall-pct {
+    font-size: 13px; font-weight: 600; color: var(--dark);
+    min-width: 36px; text-align: right;
+  }
+  .overall-count { font-size: 11px; color: var(--muted); white-space: nowrap; }
+
+  /* ── CHECKLIST IN DETAIL ── */
+  .checklist-section { margin-top: 20px; }
+  .checklist-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 9px 12px; border-radius: 4px;
+    cursor: pointer; transition: background 0.12s;
+    border: 1px solid transparent;
+  }
+  .checklist-item:hover { background: var(--light); }
+  .checklist-item.checked { background: #f0faf6; border-color: #c3e8d8; }
+  .checklist-box {
+    width: 18px; height: 18px; border-radius: 4px;
+    border: 1.5px solid var(--border); flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.15s; background: var(--white);
+  }
+  .checklist-item.checked .checklist-box {
+    background: #22a86e; border-color: #22a86e;
+  }
+  .checklist-item.checked .checklist-box::after { content: '✓'; font-size: 11px; color: #fff; font-weight: 700; }
+  .checklist-item-text {
+    font-size: 13px; color: var(--dark); transition: color 0.12s;
+  }
+  .checklist-item.checked .checklist-item-text {
+    color: var(--muted); text-decoration: line-through;
+  }
+  .checklist-progress-row {
+    display: flex; align-items: center; gap: 10px; margin-bottom: 10px;
+  }
+  .checklist-mini-bar { flex: 1; height: 4px; background: var(--border); border-radius: 2px; overflow: hidden; }
+  .checklist-mini-fill { height: 100%; background: #22a86e; border-radius: 2px; transition: width 0.3s; }
+  .checklist-mini-pct { font-size: 11px; font-weight: 600; color: #22a86e; min-width: 28px; text-align: right; }
+
+  /* ── INFO BOX ── */
+  .info-btn {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 4px 11px; border-radius: 20px;
+    border: 1px solid var(--border); background: var(--white);
+    font-size: 11px; font-weight: 500; color: var(--mid);
+    cursor: pointer; transition: all 0.15s; margin-left: 8px;
+    vertical-align: middle;
+  }
+  .info-btn:hover { background: var(--dark); color: #fff; border-color: var(--dark); }
+  .info-btn .info-icon {
+    width: 14px; height: 14px; border-radius: 50%;
+    background: var(--muted); color: #fff;
+    font-size: 9px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; transition: background 0.15s;
+  }
+  .info-btn:hover .info-icon { background: #fff; color: var(--dark); }
+  .info-box {
+    margin-top: 12px; background: #f8f8f8;
+    border: 1px solid var(--border); border-left: 3px solid var(--dark);
+    border-radius: 0 4px 4px 0; padding: 14px 16px;
+    font-size: 13px; color: var(--mid); line-height: 1.7;
+    animation: fadeIn 0.2s ease;
+    display: none;
+  }
+  .info-box.open { display: block; }
+
+  /* ── SEARCH & FILTER ── */
+  .search-filter-bar {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 40px;
+    display: flex; align-items: center; gap: 12px;
+    flex-wrap: wrap;
+  }
+  .search-wrap {
+    display: flex; align-items: center; gap: 8px;
+    background: var(--light); border: 1px solid var(--border);
+    border-radius: 4px; padding: 6px 12px; flex: 1; min-width: 180px;
+    transition: border-color 0.15s;
+  }
+  .search-wrap:focus-within { border-color: var(--dark); }
+  .search-icon { color: var(--muted); font-size: 13px; }
+  .search-input {
+    border: none; background: transparent; outline: none;
+    font-family: 'Barlow', sans-serif; font-size: 13px;
+    color: var(--dark); width: 100%;
+  }
+  .search-input::placeholder { color: var(--muted); }
+  .search-clear {
+    cursor: pointer; color: var(--muted); font-size: 14px;
+    display: none; transition: color 0.12s;
+  }
+  .search-clear:hover { color: var(--dark); }
+  .filter-tags { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .filter-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px; font-weight: 600; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--muted); white-space: nowrap;
+  }
+  .filter-tag {
+    padding: 4px 10px; border-radius: 20px; font-size: 11px;
+    font-weight: 500; cursor: pointer; border: 1px solid var(--border);
+    background: var(--white); color: var(--mid);
+    transition: all 0.12s; white-space: nowrap;
+  }
+  .filter-tag:hover { border-color: var(--dark); color: var(--dark); }
+  .filter-tag.active { background: var(--dark); color: #fff; border-color: var(--dark); }
+  .filter-tag.clear-btn { border-color: var(--red-mid); color: var(--red); }
+  .filter-tag.clear-btn:hover { background: var(--red); color: #fff; border-color: var(--red); }
+
+  /* ── TAG SUGGESTIONS DROPDOWN ── */
+  .search-outer { position: relative; flex: 1; min-width: 180px; }
+  .suggestions-dropdown {
+    display: none; position: absolute; top: calc(100% + 6px); left: 0; right: 0;
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: 4px; z-index: 50; padding: 8px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+  }
+  .suggestions-dropdown.open { display: block; }
+  .suggestions-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 10px; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--muted);
+    padding: 2px 4px 6px;
+  }
+  .suggestions-tags { display: flex; gap: 5px; flex-wrap: wrap; }
+  .search-result-item {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 11px 18px; cursor: pointer;
+    border-bottom: 1px solid var(--border); transition: background 0.12s;
+  }
+  .search-result-item:last-child { border-bottom: none; }
+  .search-result-item:hover { background: var(--light); }
+  .search-result-phase { font-size: 9px; font-weight: 600; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 2px; }
+  .search-result-name { font-size: 13px; color: var(--dark); font-weight: 500; }
+  .search-result-tag { margin-left: auto; font-size: 10px; padding: 2px 7px; background: var(--light); border: 1px solid var(--border); border-radius: 10px; color: var(--muted); white-space: nowrap; }
+  .search-highlight { background: #fff3cd; border-radius: 2px; padding: 0 1px; }
+  .no-results { padding: 24px 18px; text-align: center; font-size: 13px; color: var(--muted); }
+
+  /* ── RISK TABLE ── */
+  .risk-table-wrap { margin-top: 16px; overflow-x: auto; }
+  .risk-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  .risk-table th {
+    background: var(--dark); color: #fff;
+    padding: 9px 14px; text-align: left;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px; font-weight: 600; letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .risk-table th:first-child { border-radius: 4px 0 0 0; }
+  .risk-table th:last-child { border-radius: 0 4px 0 0; }
+  .risk-table td { padding: 6px 10px; border-bottom: 1px solid var(--border); color: var(--mid); vertical-align: middle; }
+  .risk-table tr:last-child td { border-bottom: none; }
+  .risk-table tr:hover td { background: var(--light); }
+  .risk-cell-input {
+    width: 100%; border: none; background: transparent;
+    font-family: 'Barlow', sans-serif; font-size: 12.5px; color: var(--dark);
+    outline: none; padding: 3px 4px; border-radius: 3px;
+    transition: background 0.12s;
+  }
+  .risk-cell-input:focus { background: #fff; box-shadow: 0 0 0 2px var(--red-mid); }
+  .risk-cell-input::placeholder { color: var(--border); }
+  .risk-select {
+    border: none; background: transparent; font-family: 'Barlow', sans-serif;
+    font-size: 11px; font-weight: 600; cursor: pointer; outline: none;
+    padding: 3px 6px; border-radius: 10px; appearance: none; text-align: center;
+  }
+  .risk-select.hoch { background: #fff0f0; color: #c0392b; border: 1px solid #f5c6c6; }
+  .risk-select.mittel { background: #fff8e6; color: #b8860b; border: 1px solid #fde8a0; }
+  .risk-select.niedrig { background: #f0faf6; color: #1e7e4a; border: 1px solid #c3e8d8; }
+  .risk-select option { background: #fff; color: var(--dark); font-weight: 500; }
+  .risk-delete-btn {
+    width: 20px; height: 20px; border-radius: 50%; border: none;
+    background: transparent; color: var(--border); cursor: pointer;
+    font-size: 14px; display: flex; align-items: center; justify-content: center;
+    transition: all 0.12s; padding: 0;
+  }
+  .risk-delete-btn:hover { background: #fff0f0; color: var(--red); }
+  .risk-actions-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-top: 14px;
+  }
+  .risk-add-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 7px 16px; border-radius: 4px; border: 1px solid var(--border);
+    background: var(--white); color: var(--mid); font-size: 12px;
+    font-weight: 500; cursor: pointer; transition: all 0.12s;
+    font-family: 'Barlow', sans-serif;
+  }
+  .risk-add-btn:hover { background: var(--dark); color: #fff; border-color: var(--dark); }
+  .risk-export-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 7px 16px; border-radius: 4px; border: 1px solid var(--red);
+    background: var(--red); color: #fff; font-size: 12px;
+    font-weight: 500; cursor: pointer; transition: all 0.12s;
+    font-family: 'Barlow', sans-serif;
+  }
+  .risk-export-btn:hover { background: #b8001a; border-color: #b8001a; }
+  .risk-save-note { font-size: 11px; color: var(--muted); }
+
+  @media print {
+    body * { visibility: hidden; }
+    .print-area, .print-area * { visibility: visible; }
+    .print-area {
+      position: fixed; top: 0; left: 0; width: 100%;
+      padding: 32px; background: #fff;
+    }
+    .print-title { font-size: 18px; font-weight: 700; margin-bottom: 6px; color: #1a1a1a; }
+    .print-sub { font-size: 12px; color: #888; margin-bottom: 20px; }
+    .risk-table { width: 100%; border-collapse: collapse; font-size: 11px; }
+    .risk-table th { background: #1a1a1a !important; color: #fff !important; padding: 8px 10px; text-align: left; font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .risk-table td { padding: 7px 10px; border-bottom: 1px solid #e0e0dd; vertical-align: top; }
+    .risk-cell-input, textarea.risk-cell-input { border: none !important; box-shadow: none !important; background: transparent !important; font-size: 11px; padding: 0; width: 100%; }
+    .risk-select { border: none !important; background: transparent !important; font-size: 10px; padding: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .risk-delete-btn, .risk-actions-bar { display: none !important; }
+  }
+
+  /* ── TEMPLATES SECTION ── */
+  .templates-section {
+    padding: 40px 40px 0;
+  }
+  .templates-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 20px;
+  }
+  .templates-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px; font-weight: 600; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--red); margin-bottom: 4px;
+  }
+  .templates-title {
+    font-size: 18px; font-weight: 600; color: var(--dark);
+  }
+  .templates-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 16px; margin-bottom: 40px;
+  }
+  .template-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    transition: box-shadow 0.15s, border-color 0.15s;
+  }
+  .template-card:hover {
+    border-color: var(--red-mid);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+  .template-preview {
+    background: var(--light);
+    border-bottom: 1px solid var(--border);
+    padding: 20px;
+    min-height: 180px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+  .template-preview-inner {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    padding: 12px;
+    font-size: 9px;
+    color: var(--mid);
+    line-height: 1.5;
+    pointer-events: none;
+  }
+  .tp-header {
+    background: var(--dark); color: #fff;
+    padding: 5px 8px; margin: -12px -12px 8px;
+    font-size: 8px; font-weight: 600; letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .tp-red-bar {
+    width: 30px; height: 2px; background: var(--red); margin-bottom: 6px;
+  }
+  .tp-title { font-size: 10px; font-weight: 600; color: var(--dark); margin-bottom: 4px; }
+  .tp-line { height: 5px; background: var(--border); border-radius: 2px; margin-bottom: 3px; }
+  .tp-line.short { width: 60%; }
+  .tp-line.mid { width: 80%; }
+  .tp-table { width: 100%; border-collapse: collapse; margin-top: 6px; }
+  .tp-table td { border: 0.5px solid var(--border); padding: 2px 4px; font-size: 7px; }
+  .tp-table tr:first-child td { background: var(--light); font-weight: 600; }
+  .tp-row { display: flex; gap: 4px; margin-bottom: 3px; }
+  .tp-box { flex: 1; height: 20px; background: var(--light); border: 0.5px solid var(--border); border-radius: 1px; }
+  .tp-expand-btn {
+    position: absolute; bottom: 10px; right: 10px;
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: 3px; padding: 4px 10px;
+    font-size: 10px; color: var(--mid); cursor: pointer;
+    transition: background 0.12s, color 0.12s;
+  }
+  .tp-expand-btn:hover { background: var(--dark); color: #fff; border-color: var(--dark); }
+  .template-info { padding: 14px 16px; }
+  .template-type {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 10px; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--red); margin-bottom: 3px;
+  }
+  .template-name { font-size: 13px; font-weight: 600; color: var(--dark); margin-bottom: 4px; }
+  .template-desc { font-size: 11.5px; color: var(--muted); line-height: 1.5; margin-bottom: 12px; }
+  .template-actions { display: flex; gap: 8px; }
+  .btn-preview {
+    flex: 1; padding: 7px 0; text-align: center;
+    background: var(--light); border: 1px solid var(--border);
+    border-radius: 3px; font-size: 11px; font-weight: 500;
+    color: var(--mid); cursor: pointer;
+    transition: background 0.12s, color 0.12s;
+  }
+  .btn-preview:hover { background: var(--dark); color: #fff; border-color: var(--dark); }
+  .btn-download {
+    flex: 1; padding: 7px 0; text-align: center;
+    background: var(--red); border: 1px solid var(--red);
+    border-radius: 3px; font-size: 11px; font-weight: 500;
+    color: #fff; cursor: pointer;
+    transition: background 0.12s;
+    text-decoration: none; display: block;
+  }
+  .btn-download:hover { background: #b8001a; }
+
+  /* ── LANGUAGE TOGGLE ── */
+  .lang-toggle {
+    display: flex; align-items: center; gap: 0;
+    border: 1px solid var(--border); border-radius: 4px; overflow: hidden;
+  }
+  .lang-btn {
+    padding: 5px 11px; font-size: 11px; font-weight: 600;
+    letter-spacing: 0.06em; cursor: pointer; border: none;
+    background: var(--white); color: var(--muted);
+    transition: all 0.15s; font-family: 'Barlow', sans-serif;
+  }
+  .lang-btn.active { background: var(--red); color: #fff; }
+  .lang-btn:hover:not(.active) { background: var(--light); color: var(--dark); }
+
+  /* ── MODAL ── */
+  .detail-template-box {
+    margin-top: 20px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .detail-template-header {
+    background: var(--light);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 14px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .detail-template-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 10px; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--red);
+    display: flex; align-items: center; gap: 6px;
+  }
+  .detail-template-label::before {
+    content: ''; display: inline-block;
+    width: 6px; height: 6px; border-radius: 50%; background: var(--red);
+  }
+  .detail-template-actions { display: flex; gap: 6px; }
+  .detail-template-btn {
+    padding: 4px 12px; border-radius: 3px; font-size: 11px;
+    font-weight: 500; cursor: pointer; border: 1px solid var(--border);
+    background: var(--white); color: var(--mid);
+    transition: background 0.12s, color 0.12s;
+  }
+  .detail-template-btn:hover { background: var(--dark); color: #fff; border-color: var(--dark); }
+  .detail-template-btn.red { background: var(--red); color: #fff; border-color: var(--red); }
+  .detail-template-btn.red:hover { background: #b8001a; }
+  .detail-template-body { padding: 14px; }
+  .detail-template-name { font-size: 13px; font-weight: 600; color: var(--dark); margin-bottom: 3px; }
+  .detail-template-desc { font-size: 11.5px; color: var(--muted); line-height: 1.5; }
+  .modal-overlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(0,0,0,0.5); z-index: 100;
+    align-items: center; justify-content: center;
+    padding: 40px;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--white); border-radius: 6px;
+    width: 100%; max-width: 720px; max-height: 80vh;
+    overflow-y: auto;
+    animation: fadeIn 0.2s ease;
+  }
+  .modal-header {
+    padding: 20px 24px 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    position: sticky; top: 0; background: var(--white); z-index: 1;
+  }
+  .modal-title { font-size: 15px; font-weight: 600; color: var(--dark); }
+  .modal-close {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: var(--light); border: none; cursor: pointer;
+    font-size: 16px; color: var(--mid); display: flex;
+    align-items: center; justify-content: center;
+    transition: background 0.12s;
+  }
+  .modal-close:hover { background: var(--border); }
+  .modal-body { padding: 24px; }
+  .modal-placeholder {
+    background: var(--light); border: 1.5px dashed var(--border);
+    border-radius: 4px; padding: 40px; text-align: center;
+    color: var(--muted); font-size: 13px; line-height: 1.7;
+    margin-bottom: 20px;
+  }
+  .modal-placeholder strong { color: var(--dark); display: block; font-size: 15px; margin-bottom: 6px; }
+  .modal-note {
+    font-size: 11.5px; color: var(--muted); line-height: 1.6;
+    background: var(--light); border-left: 3px solid var(--red);
+    padding: 10px 14px; border-radius: 0 4px 4px 0;
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-left">
+    <div class="henkel-badge">
+      <div class="henkel-oval"><span>Henkel</span></div>
+    </div>
+    <div class="topbar-divider"></div>
+    <div>
+      <div class="topbar-title">M&A Tax Due Diligence</div>
+      <div class="topbar-sub">Process Overview — Internal Use</div>
+    </div>
+  </div>
+  <div class="topbar-right" style="display:flex;align-items:center;gap:16px;">
+    <span>5 phases &nbsp;·&nbsp; <span>15 steps</span> &nbsp;·&nbsp; Pre-DD → Risk Overview</span>
+    <div class="lang-toggle">
+      <button class="lang-btn active" id="btnEN" onclick="setLang('en')">EN</button>
+      <button class="lang-btn" id="btnDE" onclick="setLang('de')">DE</button>
+    </div>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-label" id="heroLabel">Tax Function · M&A</div>
+  <div class="hero-title">Due Diligence <strong>Process Map</strong></div>
+  <div class="hero-meta">
+    <span id="heroMeta1">Select a phase to explore the steps</span>
+    <div class="hero-meta-dot"></div>
+    <span id="heroMeta2">Click on any step for detailed information</span>
+  </div>
+</div>
+
+<!-- OVERALL PROGRESS -->
+<div class="overall-progress">
+  <div class="overall-label" id="overallLabel">Overall Progress</div>
+  <div class="overall-bar-wrap">
+    <div class="overall-bar-fill" id="overallFill" style="width:0%"></div>
+  </div>
+  <div class="overall-pct" id="overallPct">0%</div>
+  <div class="overall-count" id="overallCount">0 / 15 Steps</div>
+</div>
+
+<!-- PROGRESS BAR -->
+<div class="progress-bar">
+  <div class="progress-fill" id="progressFill" style="width:0%"></div>
+</div>
+
+<!-- SEARCH & FILTER BAR -->
+<div class="search-filter-bar">
+  <div class="search-outer" id="searchOuter">
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input class="search-input" id="searchInput" type="text" placeholder="Search steps or tags…" oninput="onSearch(this.value)" onfocus="showSuggestions()" onblur="hideSuggestions()">
+      <span class="search-clear" id="searchClear" onclick="clearSearch()">✕</span>
+    </div>
+    <div class="suggestions-dropdown" id="suggestionsDropdown">
+      <div class="suggestions-label">Tags</div>
+      <div class="suggestions-tags" id="suggestionsTags"></div>
+    </div>
+  </div>
+</div>
+
+<!-- PHASE RAIL -->
+<div class="phase-rail" id="phaseRail"></div>
+
+<!-- MAIN -->
+<div class="main">
+  <div class="steps-panel" id="stepsPanel">
+    <div class="steps-header">
+      <div class="steps-header-bar"></div>
+      <div class="steps-header-text" id="stepsHeaderText">Steps</div>
+    </div>
+    <div id="searchResults" style="display:none"></div>
+    <div id="stepsList"></div>
+  </div>
+  <div class="detail-panel" id="detailPanel">
+    <div class="detail-empty" id="detailEmpty">
+      <div class="detail-empty-icon">→</div>
+      <span id="detailEmptyText">Select a phase and a step</span>
+    </div>
+    <div class="detail-content" id="detailContent" style="display:none"></div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal" id="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="modalTitle"></div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="footer-left">Henkel AG &amp; Co. KGaA · Tax Function · Vertraulich</div>
+  <div class="footer-phases" id="footerDots"></div>
+</div>
+
+<script>
+const phases = [
+  {
+    num: "00", name: "Pre-DD / Deal Initiation",
+    steps: [
+      {
+        name: "Pre-Information (Deal Team)",
+        title: "Pre-Information from Deal Team",
+        desc: "Initial briefing by the deal team on the target company, strategic rationale and deal structure. This step is sometimes skipped depending on deal timeline and internal process. May include a GO2-Presentation and / or a Non-Binding Offer (NBO) / Letter of Intent (LOI).",
+        info: "Hier folgt dein Erklärungstext für diesen Schritt.",
+        keys: [
+          { label: "Deal team briefing", sub: "Target overview, strategic fit" },
+          { label: "GO2-Presentation", sub: "Internal go/no-go decision" },
+          { label: "NBO / LOI", sub: "Non-binding offer or Letter of Intent" },
+          { label: "Deal structure overview", sub: "Share deal vs. asset deal" }
+        ],
+        tags: ["Pre-DD", "All Workstreams"]
+      },
+      {
+        name: "RFP to Advisors",
+        title: "Request for Proposal to External Advisors",
+        desc: "Issue a Request for Proposal (RFP) to external tax advisors to scope the due diligence engagement, agree on fees and define the workstreams to be covered. May be combined with or follow the Kick-Off Meeting.",
+        info: "Hier folgt dein Erklärungstext für diesen Schritt.",
+        keys: [
+          { label: "Advisor selection", sub: "Tax, legal, financial advisors" },
+          { label: "Scope of work", sub: "Jurisdictions, tax types covered" },
+          { label: "Fee proposal", sub: "Fixed fee vs. time & materials" },
+          { label: "Engagement letter", sub: "Sign-off and mandate" }
+        ],
+        tags: ["Pre-DD", "Tax", "Legal"],
+        template: "rfp"
+      },
+      {
+        name: "Kick-Off Meeting",
+        title: "Kick-Off Meeting — All Workstreams",
+        desc: "Formal kick-off meeting with all workstreams including Tax and Trade. Align on deal timeline, responsibilities, key milestones and communication protocols between internal teams and external advisors.",
+        info: "Hier folgt dein Erklärungstext für diesen Schritt.",
+        keys: [
+          { label: "All workstreams", sub: "Tax, Legal, Finance, Trade" },
+          { label: "Timeline alignment", sub: "Key dates & deliverables" },
+          { label: "Roles & responsibilities", sub: "RACI across workstreams" },
+          { label: "Communication protocols", sub: "Escalation & reporting" }
+        ],
+        tags: ["Pre-DD", "All Workstreams"]
+      }
+    ]
+  },
+  {
+    num: "01", name: "Data Room & Analysis",
+    steps: [
+      {
+        name: "Data Room Opening",
+        title: "Virtual Data Room Opening",
+        desc: "The sell-side opens the virtual data room (VDR) granting access to the buy-side advisors. Review the document index, identify gaps and request missing information from the target.",
+        info: "Hier folgt dein Erklärungstext für diesen Schritt.",
+        keys: [
+          { label: "VDR access", sub: "Login, access rights granted" },
+          { label: "Document index review", sub: "Completeness check" },
+          { label: "Initial document request", sub: "Priority items list" },
+          { label: "NDA confirmation", sub: "All parties signed" }
+        ],
+        tags: ["Analysis", "All Workstreams"]
+      },
+      {
+        name: "Q&A Process (on-going)",
+        title: "Q&A Process — On-Going",
+        desc: "Continuous question and answer process throughout the due diligence. Questions are submitted to the sell-side via the VDR platform. Responses are tracked and followed up as needed until closing.",
+        info: "Hier folgt dein Erklärungstext für diesen Schritt.",
+        keys: [
+          { label: "Q&A submission", sub: "Via VDR platform" },
+          { label: "Response tracking", sub: "Open / answered / escalated" },
+          { label: "Follow-up questions", sub: "Based on responses" },
+          { label: "Expert call requests", sub: "Where written answers insufficient" }
+        ],
+        tags: ["Analysis", "All Workstreams"]
+      },
+      {
+        name: "Expert Call with Sell-Side",
+        title: "Expert Call with Sell-Side Management",
+        desc: "Structured call or meeting with the target's tax management and / or external advisors to clarify complex findings, open questions and specific tax positions identified during the document review.",
+        info: "Hier folgt dein Erklärungstext für diesen Schritt.",
+        keys: [
+          { label: "Agenda preparation", sub: "Key open items list" },
+          { label: "Tax management call", sub: "CFO, Tax Director, advisors" },
+          { label: "Minutes & follow-up", sub: "Document responses" },
+          { label: "Outstanding items", sub: "Track unresolved questions" }
+        ],
+        tags: ["Analysis", "Tax"]
+      }
+    ]
+  },
+  {
+    num: "02", name: "Interim Reporting",
+    steps: [
+      {
+        name: "Flash Update 1",
+        title: "Flash Update 1 — All Workstreams",
+        desc: "First interim update covering all workstreams. A concise 1-pager presentation summarizing the key DD findings identified so far. Presented to the deal team to flag early risks and guide further analysis.",
+        info: "Hier folgt dein Erklärungstext für diesen Schritt.",
+        keys: [
+          { label: "1-pager format", sub: "Concise, deal-team focused" },
+          { label: "Key findings so far", sub: "Top risks per workstream" },
+          { label: "Open items", sub: "Outstanding data requests" },
+          { label: "Next steps", sub: "Focus areas going forward" }
+        ],
+        tags: ["Reporting", "All Workstreams"],
+        template: "flash"
+      },
+      {
+        name: "Flash Update 2",
+        title: "Flash Update 2 — Progress & Updated Findings",
+        desc: "Second interim update with updated findings following additional document review and the expert call. Refines the risk picture and provides an updated view on key tax exposures and open items.",
+        info: "Hier folgt dein Erklärungstext für diesen Schritt.",
+        keys: [
+          { label: "Updated risk summary", sub: "Refined vs. Flash Update 1" },
+          { label: "New findings", sub: "From additional doc review" },
+          { label: "Post-expert call items", sub: "Clarifications received" },
+          { label: "Quantification update", sub: "Initial exposure estimates" }
+        ],
+        tags: ["Reporting", "All Workstreams"],
+        template: "flash"
+      },
+      {
+        name: "Preliminary DD Executive Summary",
+        title: "Preliminary DD Executive Summary",
+        desc: "Preliminary executive summary including a Risk Summary Table covering all identified tax risks and their estimated financial exposure. Optionally followed by a third Flash Update depending on deal timeline.",
+        info: "Hier folgt dein Erklärungstext für diesen Schritt.",
+        keys: [
+          { label: "Risk Summary Table", sub: "All risks, quantified" },
+          { label: "Executive summary", sub: "C-suite ready format" },
+          { label: "Flash Update 3 (optional)", sub: "If timeline requires" },
+          { label: "SPA input preview", sub: "Key items for contract" }
+        ],
+        tags: ["Reporting", "Tax"],
+        template: "exec"
+      }
+    ]
+  },
+  {
+    num: "03", name: "Final DD & Contracts",
+    steps: [
+      {
+        name: "Draft Contracts Review",
+        title: "Draft Contracts Review (SPA / APA)",
+        desc: "Review of the draft Sale & Purchase Agreement (SPA) or Asset Purchase Agreement (APA) from a tax perspective. Identify missing or insufficient tax protections, indemnities and warranties and provide mark-up to the legal team.",
+        info: "Hier folgt dein Erklärungstext für diesen Schritt.",
+        keys: [
+          { label: "SPA / APA tax review", sub: "Tax clause analysis" },
+          { label: "Tax indemnities", sub: "Scope, cap, basket, duration" },
+          { label: "Tax warranties", sub: "Specific & general" },
+          { label: "Locked-box adjustments", sub: "Tax leakage items" }
+        ],
+        tags: ["Reporting", "Legal", "Tax"]
+      },
+      {
+        name: "Final DD Executive Summary",
+        title: "Final DD Executive Summary & Full DD Report",
+        desc: "Delivery of the final due diligence executive summary and the full DD report including all advisor reports. Covers all tax areas analyzed, quantified exposures and final recommendations for deal structuring and SPA protection.",
+        info: "Hier folgt dein Erklärungstext für diesen Schritt.",
+        keys: [
+          { label: "Full DD report", sub: "All workstreams, all jurisdictions" },
+          { label: "Advisor reports", sub: "External advisor deliverables" },
+          { label: "Final risk quantification", sub: "Best / base / worst case" },
+          { label: "Deal recommendations", sub: "Structure, price, protections" }
+        ],
+        tags: ["Reporting", "Tax"],
+        template: "exec"
+      },
+      {
+        name: "DD Review — InvestCom / MBM",
+        title: "DD Review — Internal Presentation to InvestCom / MBM",
+        desc: "Internal meeting with the Investment Committee (InvestCom) or Management Board Meeting (MBM) to present the final DD findings, conclude on key risks and obtain approval to proceed to final bid.",
+        info: "Hier folgt dein Erklärungstext für diesen Schritt.",
+        keys: [
+          { label: "InvestCom presentation", sub: "Final findings summary" },
+          { label: "Key risk conclusions", sub: "Go / no-go per risk item" },
+          { label: "Deal approval", sub: "Board sign-off to proceed" },
+          { label: "Bid instruction", sub: "Price & terms guidance" }
+        ],
+        tags: ["Reporting", "All Workstreams"]
+      }
+    ]
+  },
+  {
+    num: "04", name: "Signing & Closing",
+    steps: [
+      {
+        name: "Final Bid",
+        title: "Final Bid Submission",
+        desc: "Submission of the final binding bid based on the completed due diligence findings. Tax input on purchase price adjustments, tax indemnity provisions and final deal structure incorporated into the bid.",
+        info: "Hier folgt dein Erklärungstext für diesen Schritt.",
+        keys: [
+          { label: "Binding offer", sub: "Price, structure, conditions" },
+          { label: "Tax price adjustments", sub: "DD-based deductions" },
+          { label: "Final SPA terms", sub: "Tax protections confirmed" },
+          { label: "W&I insurance", sub: "Coverage confirmed if applicable" }
+        ],
+        tags: ["Closing", "Tax", "Finance"]
+      },
+      {
+        name: "Signing of Contracts",
+        title: "Signing of Contracts",
+        desc: "Formal signing of the Sale & Purchase Agreement or Asset Purchase Agreement. Key milestone marking the legally binding commitment of both parties. All tax-related conditions precedent and closing accounts mechanisms confirmed.",
+        info: "Hier folgt dein Erklärungstext für diesen Schritt.",
+        keys: [
+          { label: "SPA / APA signing", sub: "Legally binding commitment" },
+          { label: "Conditions precedent", sub: "Tax-related CPs confirmed" },
+          { label: "Closing accounts", sub: "Mechanism agreed" },
+          { label: "Antitrust filings", sub: "Legal — regulatory approvals" }
+        ],
+        tags: ["Closing", "Legal", "All Workstreams"]
+      },
+      {
+        name: "Closing & Integration",
+        title: "Closing, Post-Closing & Integration",
+        desc: "Closing of the deal including purchase price payment and settlement of any taxes due at closing (transfer taxes, stamp duties, etc.). Followed by closing account negotiations, price adjustments and the start of tax integration aligned with all relevant workstreams.",
+        info: "Hier folgt dein Erklärungstext für diesen Schritt.",
+        keys: [
+          { label: "PP payment", sub: "Purchase price transfer" },
+          { label: "Transfer taxes / stamp duties", sub: "Taxes due at closing" },
+          { label: "Closing account negotiations", sub: "Price adjustments" },
+          { label: "Tax integration", sub: "Legal integration, workstream alignment" }
+        ],
+        tags: ["Closing", "Tax", "All Workstreams"]
+      }
+    ]
+  },
+  {
+    num: "05", name: "Risk Overview",
+    isRiskOverview: true,
+    steps: [
+      {
+        name: "Risk Summary Table",
+        title: "M&A Tax DD — Risk Summary Table",
+        desc: "Vollständige Übersicht aller identifizierten Steuerrisiken über alle Phasen des Due Diligence Prozesses. Befülle die Tabelle mit deinen echten Risikoeinschätzungen.",
+        info: "Hier folgt dein Erklärungstext zur Risikotabelle.",
+        tags: ["Tax", "All Workstreams"],
+        risks: [
+          { phase: "Pre-DD", risk: "Risiko 1", description: "Dein Text folgt", likelihood: "Mittel", impact: "Hoch" },
+          { phase: "Pre-DD", risk: "Risiko 2", description: "Dein Text folgt", likelihood: "Niedrig", impact: "Mittel" },
+          { phase: "Analysis", risk: "Risiko 3", description: "Dein Text folgt", likelihood: "Hoch", impact: "Hoch" },
+          { phase: "Analysis", risk: "Risiko 4", description: "Dein Text folgt", likelihood: "Mittel", impact: "Niedrig" },
+          { phase: "Reporting", risk: "Risiko 5", description: "Dein Text folgt", likelihood: "Niedrig", impact: "Hoch" },
+          { phase: "Reporting", risk: "Risiko 6", description: "Dein Text folgt", likelihood: "Mittel", impact: "Mittel" },
+          { phase: "Contracts", risk: "Risiko 7", description: "Dein Text folgt", likelihood: "Hoch", impact: "Hoch" },
+          { phase: "Closing", risk: "Risiko 8", description: "Dein Text folgt", likelihood: "Mittel", impact: "Hoch" }
+        ]
+      }
+    ]
+  }
+];
+
+// ── LANGUAGE SYSTEM ──
+let currentLang = 'en';
+
+const translations = {
+  en: {
+    heroLabel: "Tax Function · M&A",
+    heroMeta1: "Select a phase to explore the steps",
+    heroMeta2: "Click on any step for detailed information",
+    overallLabel: "Overall Progress",
+    searchPlaceholder: "Search steps or tags…",
+    detailEmpty: "Select a phase and a step",
+    stepsHeader: "Steps",
+    checklistLabel: "Checklist",
+    tagsLabel: "Tags",
+    templateLabel: "Template available",
+    addRisk: "+ Add risk",
+    autoSave: "Changes are saved automatically",
+    exportPDF: "↓ Export as PDF",
+    phases: [
+      { name: "Pre-DD / Deal Initiation" },
+      { name: "Data Room & Analysis" },
+      { name: "Interim Reporting" },
+      { name: "Final DD & Contracts" },
+      { name: "Signing & Closing" },
+      { name: "Risk Overview" }
+    ],
+    steps: [
+      // Phase 00
+      { title: "Pre-Information from Deal Team", desc: "Initial briefing by the deal team on the target company, strategic rationale and deal structure. This step is sometimes skipped depending on deal timeline and internal process. May include a GO2-Presentation and / or a Non-Binding Offer (NBO) / Letter of Intent (LOI)." },
+      { title: "Request for Proposal to External Advisors", desc: "Issue a Request for Proposal (RFP) to external tax advisors to scope the due diligence engagement, agree on fees and define the workstreams to be covered. May be combined with or follow the Kick-Off Meeting." },
+      { title: "Kick-Off Meeting — All Workstreams", desc: "Formal kick-off meeting with all workstreams including Tax and Trade. Align on deal timeline, responsibilities, key milestones and communication protocols between internal teams and external advisors." },
+      // Phase 01
+      { title: "Virtual Data Room Opening", desc: "The sell-side opens the virtual data room (VDR) granting access to the buy-side advisors. Review the document index, identify gaps and request missing information from the target." },
+      { title: "Q&A Process — On-Going", desc: "Continuous question and answer process throughout the due diligence. Questions are submitted to the sell-side via the VDR platform. Responses are tracked and followed up as needed until closing." },
+      { title: "Expert Call with Sell-Side Management", desc: "Structured call or meeting with the target's tax management and / or external advisors to clarify complex findings, open questions and specific tax positions identified during the document review." },
+      // Phase 02
+      { title: "Flash Update 1 — All Workstreams", desc: "First interim update covering all workstreams. A concise 1-pager presentation summarizing the key DD findings identified so far. Presented to the deal team to flag early risks and guide further analysis." },
+      { title: "Flash Update 2 — Progress & Updated Findings", desc: "Second interim update with updated findings following additional document review and the expert call. Refines the risk picture and provides an updated view on key tax exposures and open items." },
+      { title: "Preliminary DD Executive Summary", desc: "Preliminary executive summary including a Risk Summary Table covering all identified tax risks and their estimated financial exposure. Optionally followed by a third Flash Update depending on deal timeline." },
+      // Phase 03
+      { title: "Draft Contracts Review (SPA / APA)", desc: "Review of the draft Sale & Purchase Agreement (SPA) or Asset Purchase Agreement (APA) from a tax perspective. Identify missing or insufficient tax protections, indemnities and warranties and provide mark-up to the legal team." },
+      { title: "Final DD Executive Summary & Full DD Report", desc: "Delivery of the final due diligence executive summary and the full DD report including all advisor reports. Covers all tax areas analyzed, quantified exposures and final recommendations for deal structuring and SPA protection." },
+      { title: "DD Review — Internal Presentation to InvestCom / MBM", desc: "Internal meeting with the Investment Committee (InvestCom) or Management Board Meeting (MBM) to present the final DD findings, conclude on key risks and obtain approval to proceed to final bid." },
+      // Phase 04
+      { title: "Final Bid Submission", desc: "Submission of the final binding bid based on the completed due diligence findings. Tax input on purchase price adjustments, tax indemnity provisions and final deal structure incorporated into the bid." },
+      { title: "Signing of Contracts", desc: "Formal signing of the Sale & Purchase Agreement or Asset Purchase Agreement. Key milestone marking the legally binding commitment of both parties. All tax-related conditions precedent and closing accounts mechanisms confirmed." },
+      { title: "Closing, Post-Closing & Integration", desc: "Closing of the deal including purchase price payment and settlement of any taxes due at closing (transfer taxes, stamp duties, etc.). Followed by closing account negotiations, price adjustments and the start of tax integration aligned with all relevant workstreams." },
+      // Phase 05
+      { title: "M&A Tax DD — Risk Summary Table", desc: "Comprehensive overview of all identified tax risks across all phases of the due diligence process. Fill in the table with your actual risk assessments." }
+    ]
+  },
+  de: {
+    heroLabel: "Tax Funktion · M&A",
+    heroMeta1: "Wähle eine Phase um die Schritte zu erkunden",
+    heroMeta2: "Klicke auf einen Step für detaillierte Informationen",
+    overallLabel: "Gesamtfortschritt",
+    searchPlaceholder: "Steps oder Tags durchsuchen…",
+    detailEmpty: "Wähle eine Phase und einen Step aus",
+    stepsHeader: "Schritte",
+    checklistLabel: "Checkliste",
+    tagsLabel: "Tags",
+    templateLabel: "Vorlage verfügbar",
+    addRisk: "+ Risiko hinzufügen",
+    autoSave: "Änderungen werden automatisch gespeichert",
+    exportPDF: "↓ Als PDF exportieren",
+    phases: [
+      { name: "Pre-DD / Deal Initiierung" },
+      { name: "Datenraum & Analyse" },
+      { name: "Zwischenberichte" },
+      { name: "Abschluss DD & Verträge" },
+      { name: "Signing & Closing" },
+      { name: "Risikoübersicht" }
+    ],
+    steps: [
+      // Phase 00
+      { title: "Vorabinformation des Deal Teams", desc: "Erste Einweisung durch das Deal Team über das Zielunternehmen, die strategische Rationale und die Dealstruktur. Dieser Schritt wird je nach Zeitplan und internem Prozess manchmal übersprungen. Kann eine GO2-Präsentation und/oder ein unverbindliches Angebot (NBO) / Letter of Intent (LOI) umfassen." },
+      { title: "Anfrage an externe Berater (RFP)", desc: "Versand eines Request for Proposal (RFP) an externe Steuerberater zur Festlegung des DD-Umfangs, der Honorare und der abzudeckenden Workstreams. Kann mit dem Kick-Off Meeting kombiniert oder danach erfolgen." },
+      { title: "Kick-Off Meeting — Alle Workstreams", desc: "Formales Kick-Off Meeting mit allen Workstreams inklusive Tax und Trade. Abstimmung zu Zeitplan, Verantwortlichkeiten, Meilensteinen und Kommunikationsprotokollen zwischen internen Teams und externen Beratern." },
+      // Phase 01
+      { title: "Eröffnung des virtuellen Datenraums", desc: "Die Verkäuferseite öffnet den virtuellen Datenraum (VDR) und gewährt der Käuferseite Zugang. Überprüfung des Dokumentenindex, Identifikation von Lücken und Anforderung fehlender Unterlagen beim Zielunternehmen." },
+      { title: "Q&A-Prozess — Laufend", desc: "Kontinuierlicher Frage-Antwort-Prozess während der gesamten Due Diligence. Fragen werden über die VDR-Plattform an die Verkäuferseite übermittelt. Antworten werden bis zum Closing verfolgt und nachgefasst." },
+      { title: "Expertengespräch mit der Verkäuferseite", desc: "Strukturiertes Gespräch mit dem Steuerteam des Zielunternehmens und/oder externen Beratern zur Klärung komplexer Findings, offener Fragen und spezifischer Steuerpositionen aus der Dokumentenprüfung." },
+      // Phase 02
+      { title: "Flash Update 1 — Alle Workstreams", desc: "Erster Zwischenbericht über alle Workstreams. Eine kompakte 1-Pager-Präsentation mit den bisher identifizierten wesentlichen DD-Findings. Präsentation an das Deal Team zur frühzeitigen Risikoerkennung." },
+      { title: "Flash Update 2 — Fortschritt & aktualisierte Findings", desc: "Zweiter Zwischenbericht mit aktualisierten Findings nach weiterer Dokumentenprüfung und dem Expertengespräch. Präzisiert die Risikoeinschätzung und gibt einen aktualisierten Überblick über steuerliche Expositionen." },
+      { title: "Vorläufige DD Executive Summary", desc: "Vorläufige Executive Summary mit einer Risikosummarytabelle aller identifizierten Steuerrisiken und der geschätzten finanziellen Exposition. Optional gefolgt von einem dritten Flash Update je nach Zeitplan." },
+      // Phase 03
+      { title: "Prüfung der Vertragsentwürfe (SPA / APA)", desc: "Steuerliche Prüfung des Entwurfs des Kauf- oder Unternehmenskaufvertrags (SPA/APA). Identifikation fehlender oder unzureichender Steuerklauseln, Freistellungen und Garantien sowie Bereitstellung von Anmerkungen für das Rechtsteam." },
+      { title: "Finale DD Executive Summary & vollständiger DD-Bericht", desc: "Abgabe der finalen Due Diligence Executive Summary und des vollständigen DD-Berichts inkl. aller Beraterberichte. Umfasst alle analysierten Steuerbereiche, quantifizierte Expositionen und abschließende Empfehlungen." },
+      { title: "DD Review — Interne Präsentation vor InvestCom / MBM", desc: "Internes Meeting mit dem Investitionsausschuss (InvestCom) oder dem Management Board Meeting (MBM) zur Präsentation der finalen DD-Findings, Beurteilung der wesentlichen Risiken und Einholung der Genehmigung für das finale Gebot." },
+      // Phase 04
+      { title: "Abgabe des finalen Gebots", desc: "Abgabe des finalen bindenden Gebots auf Basis der abgeschlossenen Due Diligence. Steuerlicher Input zu Kaufpreisanpassungen, Freistellungsregelungen und der finalen Dealstruktur fließt in das Gebot ein." },
+      { title: "Unterzeichnung der Verträge", desc: "Formale Unterzeichnung des Kauf- oder Unternehmenskaufvertrags. Wesentlicher Meilenstein, der die rechtlich bindende Verpflichtung beider Parteien begründet. Alle steuerlichen Bedingungen und Closing-Accounts-Mechanismen werden bestätigt." },
+      { title: "Closing, Post-Closing & Integration", desc: "Abschluss der Transaktion inkl. Kaufpreiszahlung und Begleichung beim Closing anfallender Steuern (Grunderwerbsteuer, Stempelsteuer etc.). Anschließend Closing-Account-Verhandlungen, Kaufpreisanpassungen und Start der steuerlichen Integration." },
+      // Phase 05
+      { title: "M&A Tax DD — Risikosummarytabelle", desc: "Vollständige Übersicht aller identifizierten Steuerrisiken über alle Phasen des Due Diligence Prozesses. Befülle die Tabelle mit deinen echten Risikoeinschätzungen." }
+    ]
+  }
+};
+
+function setLang(lang) {
+  currentLang = lang;
+  const t = translations[lang];
+
+  // toggle buttons
+  document.getElementById('btnEN').classList.toggle('active', lang === 'en');
+  document.getElementById('btnDE').classList.toggle('active', lang === 'de');
+
+  // static UI texts
+  document.getElementById('heroLabel').textContent = t.heroLabel;
+  document.getElementById('heroMeta1').textContent = t.heroMeta1;
+  document.getElementById('heroMeta2').textContent = t.heroMeta2;
+  document.getElementById('overallLabel').textContent = t.overallLabel;
+  document.getElementById('searchInput').placeholder = t.searchPlaceholder;
+  document.getElementById('detailEmptyText').textContent = t.detailEmpty;
+
+  // re-render everything
+  if (detailInitialized) update();
+  else { renderPhases(); renderSteps(); renderFooter(); }
+}
+
+function getLang() { return translations[currentLang]; }
+
+function getStepTranslation(globalIndex) {
+  const t = translations[currentLang];
+  return t.steps[globalIndex] || null;
+}
+
+// Build a flat step index across all phases
+function getGlobalStepIndex(pi, si) {
+  let idx = 0;
+  for (let i = 0; i < pi; i++) idx += phases[i].steps.length;
+  return idx + si;
+}
+
+let activePhase = 0;
+let activeStep = 0;
+
+let detailInitialized = false;
+
+function init() {
+  renderPhases();
+  renderSteps();
+  renderFooter();
+  updateOverall();
+  renderFilterTags();
+}
+
+function update() {
+  renderPhases();
+  renderSteps();
+  renderDetail();
+  renderFooter();
+  updateOverall();
+}
+
+function renderPhases() {
+  const rail = document.getElementById('phaseRail');
+  rail.innerHTML = '';
+  phases.forEach((p, pi) => {
+    const el = document.createElement('div');
+    el.className = 'phase-tab' + (pi === activePhase ? ' active' : '');
+    const tPhase = getLang().phases[pi];
+    el.innerHTML = `<div class="phase-num">${p.isRiskOverview ? '' : p.num}</div><div class="phase-name">${tPhase ? tPhase.name : p.name}</div><div class="phase-count">${p.isRiskOverview ? '' : p.steps.length + ' steps'}</div>`;
+    el.onclick = () => {
+      activePhase = pi;
+      activeStep = 0;
+      detailInitialized = true;
+      update();
+    };
+    rail.appendChild(el);
+  });
+  const pct = ((activePhase + 1) / phases.length) * 100;
+  document.getElementById('progressFill').style.width = pct + '%';
+
+  // hide steps panel for risk overview
+  const isRisk = phases[activePhase].isRiskOverview;
+  document.getElementById('stepsPanel').style.display = isRisk ? 'none' : '';
+  document.getElementById('detailPanel').style.borderLeft = isRisk ? '1px solid var(--border)' : '';
+  document.getElementById('detailPanel').style.borderRadius = isRisk ? '0 0 4px 4px' : '';
+}
+
+// checklist state: key = "phaseIdx-stepIdx", value = {itemIdx: bool}
+const checkState = {};
+
+function getStepKey(pi, si) { return `${pi}-${si}`; }
+
+function totalSteps() {
+  return phases.reduce((a, p) => p.isRiskOverview ? a : a + p.steps.length, 0);
+}
+
+function completedSteps() {
+  let count = 0;
+  phases.forEach((p, pi) => {
+    p.steps.forEach((s, si) => {
+      if (!s.keys) return;
+      const key = getStepKey(pi, si);
+      const items = checkState[key] || {};
+      const total = s.keys.length;
+      const done = Object.values(items).filter(Boolean).length;
+      if (done === total && total > 0) count++;
+    });
+  });
+  return count;
+}
+
+function stepProgress(pi, si) {
+  const s = phases[pi].steps[si];
+  if (!s.keys) return { done: 0, total: 0 };
+  const key = getStepKey(pi, si);
+  const items = checkState[key] || {};
+  const done = Object.values(items).filter(Boolean).length;
+  return { done, total: s.keys.length };
+}
+
+function isStepDone(pi, si) {
+  const { done, total } = stepProgress(pi, si);
+  return done === total && total > 0;
+}
+
+function updateOverall() {
+  const total = totalSteps();
+  const done = completedSteps();
+  const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+  document.getElementById('overallFill').style.width = pct + '%';
+  document.getElementById('overallPct').textContent = pct + '%';
+  document.getElementById('overallCount').textContent = `${done} / ${total} Steps`;
+}
+
+function toggleCheckItem(event, pi, si, ki) {
+  event.stopPropagation();
+  const key = getStepKey(pi, si);
+  if (!checkState[key]) checkState[key] = {};
+  checkState[key][ki] = !checkState[key][ki];
+  const checked = checkState[key][ki];
+
+  // update only the clicked item in DOM
+  const item = event.currentTarget;
+  item.classList.toggle('checked', checked);
+
+  // update mini progress bar
+  const { done, total } = stepProgress(pi, si);
+  const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+  const miniBar = document.querySelector('.checklist-mini-fill');
+  const miniPct = document.querySelector('.checklist-mini-pct');
+  if (miniBar) miniBar.style.width = pct + '%';
+  if (miniPct) miniPct.textContent = pct + '%';
+
+  // update step check circle in left panel
+  updateOverall();
+  renderSteps();
+}
+
+function renderSteps() {
+  const list = document.getElementById('stepsList');
+  list.innerHTML = '';
+  const p = phases[activePhase];
+
+  // Risk Overview – show single entry that auto-renders the table
+  if (p.isRiskOverview) {
+    const el = document.createElement('div');
+    el.className = 'step-item active';
+    el.innerHTML = `
+      <div class="step-icon" style="background:var(--red);color:#fff;">⚠</div>
+      <div class="step-text">Risk Summary Table</div>
+    `;
+    list.appendChild(el);
+    return;
+  }
+
+  p.steps.forEach((s, si) => {
+    const done = isStepDone(activePhase, si);
+    const el = document.createElement('div');
+    el.className = 'step-item' + (si === activeStep ? ' active' : '') + (done ? ' done' : '');
+    el.innerHTML = `
+      <div class="step-icon">${String(si + 1).padStart(2, '0')}</div>
+      <div class="step-text">${s.name}</div>
+      <div class="step-check ${done ? 'done' : ''}" onclick="toggleStepDone(event, ${activePhase}, ${si})"></div>
+    `;
+    el.onclick = () => { activeStep = si; detailInitialized = true; update(); };
+    list.appendChild(el);
+  });
+}
+
+function toggleStepDone(event, pi, si) {
+  event.stopPropagation();
+  const key = getStepKey(pi, si);
+  const s = phases[pi].steps[si];
+  if (!checkState[key]) checkState[key] = {};
+  const allDone = isStepDone(pi, si);
+  s.keys.forEach((_, ki) => { checkState[key][ki] = !allDone; });
+  updateOverall();
+  renderSteps();
+  renderDetail();
+}
+
+function renderDetail() {
+  const empty = document.getElementById('detailEmpty');
+  const content = document.getElementById('detailContent');
+
+  if (!detailInitialized) {
+    empty.style.display = 'flex';
+    content.style.display = 'none';
+    return;
+  }
+
+  const s = phases[activePhase].steps[activeStep];
+  const p = phases[activePhase];
+  const globalIdx = getGlobalStepIndex(activePhase, activeStep);
+  const tStep = getStepTranslation(globalIdx);
+  const displayTitle = tStep ? tStep.title : s.title;
+  const displayDesc = tStep ? tStep.desc : s.desc;
+  const t = getLang();
+
+  empty.style.display = 'none';
+  content.style.display = 'block';
+
+  // Risk Overview – interactive table rendering
+  if (p.isRiskOverview && s.risks) {
+    const tPhase = getLang().phases[activePhase];
+    content.innerHTML = `
+      <div class="detail-breadcrumb">
+        <span>M&A Tax DD</span>
+        <span class="sep">/</span>
+        <span class="phase-crumb">${tPhase ? tPhase.name : p.name}</span>
+      </div>
+      <div class="detail-title">${displayTitle} <span class="info-btn" onclick="toggleInfo()"><span class="info-icon">i</span> Info</span></div>
+      <div class="info-box" id="infoBox">${s.info || ''}</div>
+      <div class="detail-desc">${displayDesc}</div>
+      <div class="print-area">
+        <div class="print-title" style="display:none" id="printTitle">M&A Tax Due Diligence — Risk Summary Table</div>
+        <div class="print-sub" style="display:none" id="printSub">Henkel AG & Co. KGaA · Tax Function · Vertraulich</div>
+        <div class="risk-table-wrap">
+          <table class="risk-table" id="riskTable">
+            <thead>
+              <tr>
+                <th style="width:80px">Phase</th>
+                <th style="width:80px">Risiko</th>
+                <th style="text-align:center">Beschreibung</th>
+                <th style="width:130px">Wahrscheinlichkeit</th>
+                <th style="width:80px">Impact</th>
+                <th style="width:30px" class="no-print"></th>
+              </tr>
+            </thead>
+            <tbody id="riskBody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="risk-actions-bar">
+        <button class="risk-add-btn" onclick="addRiskRow()">${t.addRisk}</button>
+        <div style="display:flex;align-items:center;gap:10px">
+          <span class="risk-save-note">${t.autoSave}</span>
+          <button class="risk-export-btn" onclick="exportRiskPDF()">${t.exportPDF}</button>
+        </div>
+      </div>
+      <div class="detail-divider"></div>
+      <div class="detail-section-label" style="margin-bottom:10px">Tags</div>
+      ${s.tags.map(t => `<span class="detail-flag"><span class="detail-flag-dot"></span>${t}</span>`).join('')}
+    `;
+    renderRiskRows();
+    return;
+  }
+
+  const key = getStepKey(activePhase, activeStep);
+  if (!checkState[key]) checkState[key] = {};
+  const { done, total } = stepProgress(activePhase, activeStep);
+  const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+  content.innerHTML = `
+    <div class="detail-breadcrumb">
+      <span>M&A Tax DD</span>
+      <span class="sep">/</span>
+      <span class="phase-crumb">${getLang().phases[activePhase]?.name || p.name}</span>
+      <span class="sep">/</span>
+      <span>${s.name}</span>
+    </div>
+    <div class="detail-title">${displayTitle} <span class="info-btn" onclick="toggleInfo()"><span class="info-icon">i</span> Info</span></div>
+    <div class="info-box" id="infoBox">${s.info || ''}</div>
+    <div class="detail-desc">${displayDesc}</div>
+    <div class="detail-section-label">${t.checklistLabel}</div>
+    <div class="checklist-progress-row">
+      <div class="checklist-mini-bar"><div class="checklist-mini-fill" style="width:${pct}%"></div></div>
+      <div class="checklist-mini-pct">${pct}%</div>
+    </div>
+    <div class="checklist-section">
+      ${s.keys.map((k, ki) => {
+        const checked = checkState[key][ki] || false;
+        return `
+        <div class="checklist-item ${checked ? 'checked' : ''}" onclick="toggleCheckItem(event, ${activePhase}, ${activeStep}, ${ki})">
+          <div class="checklist-box"></div>
+          <div class="checklist-item-text"><strong>${k.label}</strong> — ${k.sub}</div>
+        </div>`;
+      }).join('')}
+    </div>
+    <div class="detail-divider"></div>
+    <div class="detail-section-label" style="margin-bottom:10px">${t.tagsLabel}</div>
+    ${s.tags.map(tag => `<span class="detail-flag"><span class="detail-flag-dot"></span>${tag}</span>`).join('')}
+    ${s.template ? `
+    <div class="detail-divider"></div>
+    <div class="detail-template-box">
+      <div class="detail-template-header">
+        <div class="detail-template-label">${t.templateLabel}</div>
+        <div class="detail-template-actions">
+          <div class="detail-template-btn" onclick="openModal('${s.template}')">${currentLang === 'de' ? 'Vorschau' : 'Preview'}</div>
+          <div class="detail-template-btn red">↓ Download</div>
+        </div>
+      </div>
+      <div class="detail-template-body">
+        <div class="detail-template-name">${s.template === 'flash' ? 'Flash Update (1-Pager)' : s.template === 'exec' ? 'DD Executive Summary' : 'RFP — Advisor Briefing'}</div>
+        <div class="detail-template-desc">${s.template === 'flash' ? (currentLang === 'de' ? 'Kompakte Zwischenübersicht der wichtigsten DD-Findings für das Deal Team.' : 'Concise interim overview of key DD findings for the deal team.') : s.template === 'exec' ? (currentLang === 'de' ? 'Abschlussbericht mit Risk Summary Table, quantifizierten Exposures und SPA-Empfehlungen.' : 'Final report with Risk Summary Table, quantified exposures and SPA recommendations.') : (currentLang === 'de' ? 'Standardvorlage für die Anfrage an externe Steuerberater.' : 'Standard template for requesting proposals from external tax advisors.')}</div>
+      </div>
+    </div>` : ''}
+  `;
+}
+
+function renderFooter() {
+  const dots = document.getElementById('footerDots');
+  dots.innerHTML = '';
+  phases.forEach((_, pi) => {
+    const d = document.createElement('div');
+    d.className = 'footer-dot' + (pi === activePhase ? ' on' : '');
+    dots.appendChild(d);
+  });
+}
+
+function update() {
+  renderPhases();
+  renderSteps();
+  renderDetail();
+  renderFooter();
+  updateOverall();
+}
+
+const templateContent = {
+  flash: {
+    title: "Flash Update (1-Pager)",
+    body: `
+      <div class="modal-note">
+        <strong>Verwendung:</strong> Wird nach Phase 01 (erste Findings) und Phase 02 (aktualisierte Findings) an das Deal Team verschickt. Format: 1-Pager, max. eine Seite, mit Risk Summary und Open Items.
+      </div>`
+  },
+  exec: {
+    title: "DD Executive Summary",
+    body: `
+      <div class="modal-note">
+        <strong>Verwendung:</strong> Finaler Abschlussbericht mit vollständiger Risk Summary Table, quantifizierten Steuerrisiken (Best / Base / Worst Case) und konkreten Empfehlungen für SPA-Klauseln. Wird vor dem InvestCom / MBM eingereicht.
+      </div>`
+  },
+  rfp: {
+    title: "RFP — Advisor Briefing",
+    body: `
+      <div class="modal-note">
+        <strong>Verwendung:</strong> Wird zu Beginn des Prozesses an externe Steuerberater verschickt. Enthält Deal-Kontext, gewünschten Scope, betroffene Jurisdiktionen, Timeline und Anforderungen an Format und Deliverables.
+      </div>`
+  }
+};
+
+// ── SEARCH & FILTER ──
+let activeTag = null;
+let searchQuery = '';
+let suggestionTimeout = null;
+
+function getAllTags() {
+  const tagSet = new Set();
+  phases.forEach(p => p.steps.forEach(s => s.tags.forEach(t => tagSet.add(t))));
+  return [...tagSet].sort();
+}
+
+function renderFilterTags() {}
+
+function showSuggestions() {
+  const val = document.getElementById('searchInput').value.trim().toLowerCase();
+  const all = getAllTags();
+  const filtered = val ? all.filter(t => t.toLowerCase().includes(val)) : all;
+  if (filtered.length === 0) return;
+  const container = document.getElementById('suggestionsTags');
+  container.innerHTML = filtered.map(t =>
+    `<span class="filter-tag ${activeTag === t ? 'active' : ''}" onmousedown="selectTag('${t}')">${t}</span>`
+  ).join('');
+  document.getElementById('suggestionsDropdown').classList.add('open');
+}
+
+function hideSuggestions() {
+  clearTimeout(suggestionTimeout);
+  suggestionTimeout = setTimeout(() => {
+    document.getElementById('suggestionsDropdown').classList.remove('open');
+  }, 150);
+}
+
+function selectTag(tag) {
+  activeTag = activeTag === tag ? null : tag;
+  searchQuery = '';
+  document.getElementById('searchInput').value = activeTag || '';
+  document.getElementById('searchClear').style.display = activeTag ? 'block' : 'none';
+  document.getElementById('suggestionsDropdown').classList.remove('open');
+  applySearchOrFilter();
+}
+
+function toggleFilter(tag) {
+  activeTag = activeTag === tag ? null : tag;
+  applySearchOrFilter();
+}
+
+function clearFilter() {
+  activeTag = null;
+  applySearchOrFilter();
+}
+
+function onSearch(val) {
+  searchQuery = val.trim().toLowerCase();
+  activeTag = null;
+  document.getElementById('searchClear').style.display = val ? 'block' : 'none';
+  showSuggestions();
+  applySearchOrFilter();
+}
+
+function clearSearch() {
+  searchQuery = '';
+  activeTag = null;
+  document.getElementById('searchInput').value = '';
+  document.getElementById('searchClear').style.display = 'none';
+  document.getElementById('suggestionsDropdown').classList.remove('open');
+  applySearchOrFilter();
+}
+
+function highlight(text, query) {
+  if (!query) return text;
+  const re = new RegExp(`(${query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
+  return text.replace(re, '<span class="search-highlight">$1</span>');
+}
+
+function applySearchOrFilter() {
+  const resultsList = document.getElementById('searchResults');
+  const stepsList = document.getElementById('stepsList');
+  const headerText = document.getElementById('stepsHeaderText');
+  const detailEmpty = document.getElementById('detailEmpty');
+  const detailContent = document.getElementById('detailContent');
+
+  if (!searchQuery && !activeTag) {
+    resultsList.style.display = 'none';
+    stepsList.style.display = 'block';
+    headerText.textContent = 'Steps';
+    return;
+  }
+
+  // collect matching steps
+  const matches = [];
+  phases.forEach((p, pi) => {
+    p.steps.forEach((s, si) => {
+      const matchesTag = activeTag ? s.tags.includes(activeTag) : true;
+      const matchesSearch = searchQuery
+        ? (s.name.toLowerCase().includes(searchQuery) || s.title.toLowerCase().includes(searchQuery) || s.tags.some(t => t.toLowerCase().includes(searchQuery)))
+        : true;
+      if (matchesTag && matchesSearch) matches.push({ p, pi, s, si });
+    });
+  });
+
+  stepsList.style.display = 'none';
+  resultsList.style.display = 'block';
+  headerText.textContent = `${matches.length} Ergebnis${matches.length !== 1 ? 'se' : ''}`;
+
+  if (matches.length === 0) {
+    resultsList.innerHTML = `<div class="no-results">Keine Steps gefunden</div>`;
+    detailEmpty.style.display = 'flex';
+    detailContent.style.display = 'none';
+    return;
+  }
+
+  resultsList.innerHTML = matches.map(({ p, pi, s, si }) => `
+    <div class="search-result-item" onclick="jumpToStep(${pi}, ${si})">
+      <div>
+        <div class="search-result-phase">${p.num} · ${p.name}</div>
+        <div class="search-result-name">${highlight(s.name, searchQuery)}</div>
+      </div>
+      <div class="search-result-tag">${s.tags[0]}</div>
+    </div>
+  `).join('');
+}
+
+function jumpToStep(pi, si) {
+  activePhase = pi;
+  activeStep = si;
+  detailInitialized = true;
+  searchQuery = '';
+  activeTag = null;
+  document.getElementById('searchInput').value = '';
+  document.getElementById('searchClear').style.display = 'none';
+  document.getElementById('searchResults').style.display = 'none';
+  document.getElementById('stepsList').style.display = 'block';
+  document.getElementById('stepsHeaderText').textContent = 'Steps';
+  renderFilterTags();
+  update();
+}
+
+// ── INTERACTIVE RISK TABLE ──
+const riskData = phases.find(p => p.isRiskOverview).steps[0].risks.map(r => ({...r}));
+
+const phaseOptions = ['Pre-DD', 'Analysis', 'Reporting', 'Contracts', 'Closing'];
+const levelOptions = ['Hoch', 'Mittel', 'Niedrig'];
+
+function renderRiskRows() {
+  const tbody = document.getElementById('riskBody');
+  if (!tbody) return;
+  tbody.innerHTML = riskData.map((r, i) => `
+    <tr>
+      <td>
+        <select class="risk-select mittel" onchange="updateRisk(${i},'phase',this.value); styleRiskSelect(this)" style="width:100%">
+          ${phaseOptions.map(o => `<option ${r.phase===o?'selected':''}>${o}</option>`).join('')}
+        </select>
+      </td>
+      <td><input class="risk-cell-input" style="font-weight:500;color:var(--dark)" placeholder="Risiko benennen…" value="${r.risk}" oninput="updateRisk(${i},'risk',this.value)"></td>
+      <td><textarea class="risk-cell-input" placeholder="Beschreibung eingeben…" oninput="updateRisk(${i},'description',this.value)" style="resize:none;height:100px;line-height:1.5;vertical-align:top;padding-top:6px">${r.description}</textarea></td>
+      <td>
+        <select class="risk-select ${r.likelihood.toLowerCase()}" onchange="updateRisk(${i},'likelihood',this.value); styleRiskSelect(this)">
+          ${levelOptions.map(o => `<option ${r.likelihood===o?'selected':''}>${o}</option>`).join('')}
+        </select>
+      </td>
+      <td>
+        <select class="risk-select ${r.impact.toLowerCase()}" onchange="updateRisk(${i},'impact',this.value); styleRiskSelect(this)">
+          ${levelOptions.map(o => `<option ${r.impact===o?'selected':''}>${o}</option>`).join('')}
+        </select>
+      </td>
+      <td><button class="risk-delete-btn" onclick="deleteRisk(${i})" title="Zeile löschen">×</button></td>
+    </tr>
+  `).join('');
+}
+
+function styleRiskSelect(el) {
+  el.className = 'risk-select ' + el.value.toLowerCase();
+}
+
+function updateRisk(i, field, value) {
+  riskData[i][field] = value;
+}
+
+function addRiskRow() {
+  riskData.push({ phase: 'Pre-DD', risk: '', description: '', likelihood: 'Mittel', impact: 'Mittel' });
+  renderRiskRows();
+  const rows = document.querySelectorAll('#riskBody tr');
+  const lastInput = rows[rows.length - 1]?.querySelector('input');
+  if (lastInput) lastInput.focus();
+}
+
+function deleteRisk(i) {
+  riskData.splice(i, 1);
+  renderRiskRows();
+}
+
+function exportRiskPDF() {
+  document.getElementById('printTitle').style.display = 'block';
+  document.getElementById('printSub').style.display = 'block';
+  window.print();
+  setTimeout(() => {
+    document.getElementById('printTitle').style.display = 'none';
+    document.getElementById('printSub').style.display = 'none';
+  }, 1000);
+}
+
+function toggleInfo() {
+  const box = document.getElementById('infoBox');
+  if (box) box.classList.toggle('open');
+}
+
+function openModal(type) {
+  const t = templateContent[type];
+  document.getElementById('modalTitle').textContent = t.title;
+  document.getElementById('modalBody').innerHTML = t.body;
+  document.getElementById('modalOverlay').classList.add('open');
+}
+
+function closeModal(e) {
+  if (!e || e.target === document.getElementById('modalOverlay')) {
+    document.getElementById('modalOverlay').classList.remove('open');
+  }
+}
+
+init();
+</script>
+</body>
+</html>
